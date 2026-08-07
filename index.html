@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Second Leash Foster Matcher</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div>
+      <p class="eyebrow">SECOND LEASH</p>
+      <h1>Foster Matching Tool</h1>
+      <p class="tagline">Because hard times shouldn’t mean permanent goodbyes.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="notice">
+      <strong>Private-use prototype:</strong>
+      This version stores data only in the current browser. Do not enter sensitive case details.
+    </section>
+
+    <nav class="tabs" aria-label="Tool sections">
+      <button class="tab active" data-tab="dashboard">Dashboard</button>
+      <button class="tab" data-tab="dogs">Dogs</button>
+      <button class="tab" data-tab="fosters">Fosters</button>
+      <button class="tab" data-tab="matches">Find Matches</button>
+    </nav>
+
+    <section id="dashboard" class="tab-panel active">
+      <div class="stats-grid">
+        <article class="stat-card">
+          <span id="dogCount">0</span>
+          <p>Dogs needing placement</p>
+        </article>
+        <article class="stat-card">
+          <span id="fosterCount">0</span>
+          <p>Foster homes</p>
+        </article>
+        <article class="stat-card">
+          <span id="availableCount">0</span>
+          <p>Available now</p>
+        </article>
+      </div>
+
+      <div class="panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">START HERE</p>
+            <h2>How to use the matcher</h2>
+          </div>
+        </div>
+        <ol class="steps">
+          <li>Add a dog and its placement needs.</li>
+          <li>Add approved foster homes and their capabilities.</li>
+          <li>Open Find Matches, choose a dog, and review ranked results.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="dogs" class="tab-panel">
+      <div class="two-column">
+        <form id="dogForm" class="panel form-panel">
+          <h2>Add a Dog</h2>
+          <label>Name
+            <input id="dogName" required>
+          </label>
+          <label>Breed
+            <input id="dogBreed" required>
+          </label>
+          <div class="form-row">
+            <label>Weight (lb)
+              <input id="dogWeight" type="number" min="1" required>
+            </label>
+            <label>Urgency
+              <select id="dogUrgency">
+                <option>Normal</option>
+                <option>Urgent</option>
+                <option>Emergency</option>
+              </select>
+            </label>
+          </div>
+          <label>Location
+            <input id="dogLocation" placeholder="Searcy, Arkansas">
+          </label>
+          <div class="checks">
+            <label><input id="dogCats" type="checkbox"> Safe with cats</label>
+            <label><input id="dogDogs" type="checkbox" checked> Safe with dogs</label>
+            <label><input id="dogKids" type="checkbox" checked> Safe with children</label>
+            <label><input id="dogFence" type="checkbox"> Requires fenced yard</label>
+            <label><input id="dogMedical" type="checkbox"> Has medical needs</label>
+            <label><input id="dogBonded" type="checkbox"> Part of bonded pair</label>
+          </div>
+          <label>Placement notes
+            <textarea id="dogNotes" rows="4" placeholder="Keep this general. Do not enter private owner details."></textarea>
+          </label>
+          <button class="primary" type="submit">Save Dog</button>
+        </form>
+
+        <div class="panel">
+          <div class="panel-heading">
+            <h2>Dogs</h2>
+            <button class="secondary danger" id="clearDogs" type="button">Clear All</button>
+          </div>
+          <div id="dogList" class="card-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="fosters" class="tab-panel">
+      <div class="two-column">
+        <form id="fosterForm" class="panel form-panel">
+          <h2>Add an Approved Foster</h2>
+          <label>Name or Foster ID
+            <input id="fosterName" required>
+          </label>
+          <label>City or County
+            <input id="fosterLocation" required>
+          </label>
+          <div class="form-row">
+            <label>Maximum dog weight
+              <input id="fosterMaxWeight" type="number" min="1" required>
+            </label>
+            <label>Status
+              <select id="fosterStatus">
+                <option>Available</option>
+                <option>Maybe</option>
+                <option>Unavailable</option>
+              </select>
+            </label>
+          </div>
+          <div class="checks">
+            <label><input id="fosterCats" type="checkbox"> Cats in home</label>
+            <label><input id="fosterDogs" type="checkbox"> Dogs in home</label>
+            <label><input id="fosterKids" type="checkbox"> Children in home</label>
+            <label><input id="fosterFence" type="checkbox"> Fenced yard</label>
+            <label><input id="fosterMedical" type="checkbox"> Can manage medical needs</label>
+            <label><input id="fosterBonded" type="checkbox"> Can accept bonded pair</label>
+            <label><input id="fosterTransport" type="checkbox"> Can transport</label>
+          </div>
+          <label>Notes
+            <textarea id="fosterNotes" rows="4" placeholder="Preferences, availability, or limitations"></textarea>
+          </label>
+          <button class="primary" type="submit">Save Foster</button>
+        </form>
+
+        <div class="panel">
+          <div class="panel-heading">
+            <h2>Approved Fosters</h2>
+            <button class="secondary danger" id="clearFosters" type="button">Clear All</button>
+          </div>
+          <div id="fosterList" class="card-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="matches" class="tab-panel">
+      <div class="panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">MATCHING</p>
+            <h2>Find the Best Foster</h2>
+          </div>
+        </div>
+        <div class="match-controls">
+          <label>Select a dog
+            <select id="matchDogSelect"></select>
+          </label>
+          <button id="runMatch" class="primary" type="button">Find Matches</button>
+        </div>
+        <div id="matchResults" class="match-results"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Second Leash Foster Matcher — prototype</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
